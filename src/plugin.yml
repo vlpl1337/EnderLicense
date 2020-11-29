@@ -1,0 +1,8 @@
+name: EnderLicense
+version: 1.0.2
+author: DarkPhantom1337
+description: EnderLicense plugin for version 1.16.x
+main: ua.darkphantom1337.enderlicense.Main
+api-version: 1.16
+commands:
+  enderlicense:
