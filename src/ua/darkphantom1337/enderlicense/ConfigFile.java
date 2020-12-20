@@ -38,17 +38,15 @@ public class ConfigFile {
 	}
 
 	private void setupCfgFile() {
-		if (!plugin.getDataFolder().exists()) {
+		if (!plugin.getDataFolder().exists())
 			plugin.getDataFolder().mkdir();
-		}
 		file = new File(plugin.getDataFolder(), filename);
-		if (!file.exists()) {
+		if (!file.exists())
 			try {
 				file.createNewFile();
 			} catch (IOException localIOException) {
+				System.out.println("Error in creating file " + filename + "!");
 			}
-		}
-		new YamlConfiguration();
 		filecfg = YamlConfiguration.loadConfiguration(file);
 	}
 
@@ -60,11 +58,11 @@ public class ConfigFile {
 		try {
 			filecfg.save(file);
 		} catch (IOException localIOException) {
+			System.out.println("Error in saving file " + filename + "!");
 		}
 	}
 
 	public void reloadCfgFile() {
-		new YamlConfiguration();
 		filecfg = YamlConfiguration.loadConfiguration(file);
 	}
 
@@ -164,6 +162,7 @@ public class ConfigFile {
 	public ItemStack getEnchTable() {
 		return getCfgFile().getItemStack("EchTable.Item");
 	}
+
 	public ItemStack getDefaultEnderLicenseItem() {
 		ItemStack item = new ItemStack(Material.valueOf(getStr("EnderLicense.DefaultMaterial")), 1);
 		ItemMeta meta = item.getItemMeta();
